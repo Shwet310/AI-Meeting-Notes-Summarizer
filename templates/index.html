@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>AI Meeting Summarizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <header class="app-bar elevation-2">
+        <div class="app-bar__title">
+            <span class="material-symbols-outlined">summarize</span>
+            <span>AI Meeting Notes Summarizer</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="grid">
+            <section class="card elevation-1" id="transcriptCard">
+                <h2>Transcript</h2>
+                <div class="field">
+                    <label class="field__label">Upload .txt</label>
+                    <div class="file-row">
+                        <input id="transcriptFile" type="file" accept=".txt" />
+                        <button id="clearFileBtn" class="md-button tonal">
+                            <span class="material-symbols-outlined">close</span>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+                <div class="dropzone" id="dropzone">
+                    <span class="material-symbols-outlined">file_upload</span>
+                    <p>Drag & drop a .txt file here, or paste text below</p>
+                </div>
+                <div class="field">
+                    <label class="field__label">Paste transcript</label>
+                    <textarea id="transcriptText" rows="10" placeholder="Paste transcript here..."></textarea>
+                    <div class="helper">Supports long transcripts</div>
+                </div>
+            </section>
+
+            <section class="card elevation-1">
+                <h2>Instructions & Actions</h2>
+                <div class="field">
+                    <label class="field__label">Custom instruction</label>
+                    <input id="promptInput" type="text" placeholder="e.g., Summarize in bullet points for executives" />
+                    <div class="helper">Leave blank for a sensible default prompt</div>
+                </div>
+                <div class="actions-row">
+                    <button id="generateBtn" class="md-button filled">
+                        <span class="material-symbols-outlined">bolt</span>
+                        Generate Summary
+                    </button>
+                    <button id="clearAllBtn" class="md-button outlined">
+                        <span class="material-symbols-outlined">backspace</span>
+                        Clear All
+                    </button>
+                </div>
+                <div id="summarizeStatus" class="status" aria-live="polite"></div>
+            </section>
+        </div>
+
+        <section class="card elevation-1">
+            <div class="tabs" id="summaryTabs">
+                <button class="tab active" id="editorTab">Editor</button>
+                <button class="tab" id="previewTab">Preview</button>
+            </div>
+            <div class="tab-panels">
+                <div class="tab-panel active" id="editorPanel">
+                    <label class="field__label">Generated Summary (Editable)</label>
+                    <textarea id="summaryArea" rows="14" placeholder="Summary will appear here and can be edited..."></textarea>
+                    <div class="counts" id="summaryCounts"></div>
+                </div>
+                <div class="tab-panel" id="previewPanel">
+                    <div id="summaryPreview" class="preview"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card elevation-1">
+            <h2>Share via Email</h2>
+            <div class="field">
+                <label class="field__label">Recipients</label>
+                <div class="chip-input" id="recipientsChips"></div>
+                <input id="recipientsInput" type="text" placeholder="Type an email and press Enter" class="visually-hidden" />
+            </div>
+            <div class="field">
+                <label class="field__label">Subject</label>
+                <input id="subjectInput" type="text" placeholder="Meeting Summary" />
+            </div>
+            <div class="actions-row">
+                <button id="shareBtn" class="md-button filled">
+                    <span class="material-symbols-outlined">send</span>
+                    Share Summary
+                </button>
+            </div>
+            <div id="shareStatus" class="status" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <div>Working…</div>
+    </div>
+
+    <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.5/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+<style>
+/* Minimal fallback if CSS fails to load */
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 0; background: #0b1220; color: #e5e7eb; }
+.container { max-width: 1000px; margin: 24px auto; padding: 0 16px; background: #0b1220; }
+h1 { font-size: 24px; margin-bottom: 16px; color: #e5e7eb; }
+.card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+textarea, input[type="text"] { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 8px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; font-size: 14px; background: #0b1220; color: #e5e7eb; }
+button { padding: 10px 14px; border: 0; border-radius: 999px; background: #7c3aed; color: #fff; cursor: pointer; }
+.status { margin-top: 8px; font-size: 13px; color: #94a3b8; }
+.hint { font-size: 12px; color: #94a3b8; margin: 6px 0 0; }
+</style>
+</html>
+
+

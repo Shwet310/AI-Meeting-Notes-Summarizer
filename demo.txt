@@ -1,0 +1,19 @@
+[11:00:15] Renu: Okay, everyone, let's kick off the sprint review for InsightFace and YOLO integrations. Utkarsh, you're up first. What's the status on the Ray optimization?
+
+[11:01:40] Utkarsh Prajapati: We've successfully integrated Ray for distributed inference. Initial tests show a 70% reduction in processing time on our GPU clusters. I'm confident we can hit the 90% hardware cost reduction target we discussed by migrating a larger part of the workload to Raspberry Pi.
+
+[11:03:22] Renu: That's fantastic. How are the new Redis and Kibana monitoring stacks looking?
+
+[11:04:10] Utkarsh Prajapati: The stack is live. We're now collecting real-time metrics on model performance and resource utilization. I've set up a Kibana dashboard that clearly shows the GPU load, which is where we saw the big wins with the optimization.
+
+[11:05:58] Renu: Excellent. What about the GenAI-powered contract automation project? Is that on track for the next sprint?
+
+[11:07:30] Utkarsh Prajapati: Yes, I've got a working prototype. It uses a fine-tuned LLM to parse and draft clauses based on specific inputs. It's a bit of a departure from the CV work, but it's showing promise.
+
+[11:09:15] Renu: Any blockers or issues?
+
+[11:10:05] Utkarsh Prajapati: None on my end. The biggest challenge was getting the data pipeline for the LLM set up correctly, but we're past that now.
+
+[11:11:20] Renu: Great. Let's touch base on the full migration plan to Azure ML next week. Thanks, Utkarsh. Good work.
+
+[11:12:15] Utkarsh Prajapati: Thanks, Renu.
